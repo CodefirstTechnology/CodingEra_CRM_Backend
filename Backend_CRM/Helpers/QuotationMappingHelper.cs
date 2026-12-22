@@ -73,6 +73,11 @@ namespace CRM.Helpers
                 entity.TemplatePayloadJson = QuotationTemplatePayloadHelper.SerializeTechnicalProposal(
                     dto.TechnicalProposal);
             }
+            else if (entity.QuotationTemplate == QuotationTemplateTypes.Corporate)
+            {
+                entity.TemplatePayloadJson = QuotationTemplatePayloadHelper.SerializeCorporateProposal(
+                    dto.CorporateProposal);
+            }
             else
             {
                 entity.TemplatePayloadJson = string.Empty;
@@ -302,6 +307,9 @@ namespace CRM.Helpers
                 QuotationTemplate = q.QuotationTemplate,
                 TechnicalProposal = q.QuotationTemplate == QuotationTemplateTypes.TechnicalProposal
                     ? QuotationTemplatePayloadHelper.ParseTechnicalProposal(q.TemplatePayloadJson)
+                    : null,
+                CorporateProposal = q.QuotationTemplate == QuotationTemplateTypes.Corporate
+                    ? QuotationTemplatePayloadHelper.ParseCorporateProposal(q.TemplatePayloadJson)
                     : null,
             };
         }

@@ -90,6 +90,28 @@ namespace CRM.DTO
         public List<CompanyProfileTermDto> CommercialSections { get; set; } = new();
     }
 
+    /// <summary>Template-specific fields for Corporate Template quotations.</summary>
+    public class CorporateProposalPayloadDto
+    {
+        public string ProjectName { get; set; } = string.Empty;
+        public string QuotationValidity { get; set; } = string.Empty;
+        public string DeliveryPeriod { get; set; } = string.Empty;
+        public string Salutation { get; set; } = string.Empty;
+        public string ProposalIntro { get; set; } = string.Empty;
+        public string ExcludingGstLabel { get; set; } = string.Empty;
+        public string IncludingGstLabel { get; set; } = string.Empty;
+        public string TermsHeading { get; set; } = string.Empty;
+        public string BankDetailsText { get; set; } = string.Empty;
+        public string SignOffNote { get; set; } = string.Empty;
+        public string WarmRegardsGreeting { get; set; } = string.Empty;
+        public string SignatoryName { get; set; } = string.Empty;
+        public string SignatoryCompany { get; set; } = string.Empty;
+        public string SignatoryPhone { get; set; } = string.Empty;
+        public string SignatoryEmail { get; set; } = string.Empty;
+        public string SignatoryWebsite { get; set; } = string.Empty;
+        public string SignatoryAddress { get; set; } = string.Empty;
+    }
+
     public class QuotationUpsertDto
     {
         public int Id { get; set; }
@@ -142,6 +164,7 @@ namespace CRM.DTO
         public List<QuotationLineItemDto> LineItems { get; set; } = new();
         public string QuotationTemplate { get; set; } = CRM.models.QuotationTemplateTypes.Standard;
         public TechnicalProposalPayloadDto? TechnicalProposal { get; set; }
+        public CorporateProposalPayloadDto? CorporateProposal { get; set; }
     }
 
     public class QuotationStatusPatchDto
